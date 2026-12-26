@@ -1,0 +1,15 @@
+{
+  "name": "Parent Coach HQ \u2014 Chloe's Atelier",
+  "short_name": "Parent HQ",
+  "start_url": "./parent.html",
+  "display": "standalone",
+  "background_color": "#F4F6F9",
+  "theme_color": "#F4F6F9",
+  "icons": [
+    {
+      "src": "parent-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

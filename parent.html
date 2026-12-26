@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Parent Coach HQ">
+  <meta name="theme-color" content="#F4F6F9">
+  <title>Parent Coach HQ — Chloe's Atelier</title>
+    <link rel="manifest" href="parent.webmanifest">
+  <link rel="apple-touch-icon" sizes="180x180" href="parent-touch-icon.png">
+  <style>
+/* ==========================================================================
+   PARENT COACH HQ — Calm Slate & Sage Dashboard (iPhone, iPad & Mac Ready)
+   ========================================================================== */
+
+:root {
+  --bg: #F4F6F9;
+  --surface: #FFFFFF;
+  --surface-soft: #F8FAFC;
+  --border: #DCE3EC;
+  --border-strong: #B6C4D6;
+  --text: #1E293B;
+  --muted: #52637A;
+  --accent: #3B5BDB;
+  --accent-soft: #EDF2FF;
+  --sage: #0F766E;
+  --sage-soft: #CCFBF1;
+  --amber: #B45309;
+  --amber-soft: #FEF3C7;
+  --rose: #BE185D;
+  --rose-soft: #FCE7F3;
+  --radius: 18px;
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+input, textarea, select, button { font-family: inherit; }
+
+input[type="text"], textarea, select {
+  font-size: 16px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  width: 100%;
+}
+
+button, label.pbtn-soft {
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  touch-action: manipulation;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.hidden { display: none !important; }
+
+.phq-shell {
+  min-height: 100dvh;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+}
+
+.phq-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid var(--border);
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 18px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.phq-brand { display: flex; align-items: center; gap: 10px; }
+.phq-logo {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: var(--accent); color: #fff; font-size: 22px;
+  display: grid; place-items: center;
+}
+.phq-header h1 { margin: 0; font-size: 19px; font-weight: 800; }
+.phq-sub { font-size: 12.5px; color: var(--muted); }
+.phq-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.pbtn-primary {
+  padding: 9px 16px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 700; font-size: 14px;
+}
+.pbtn-soft {
+  padding: 9px 14px; border-radius: 999px; background: var(--surface-soft);
+  border: 1.5px solid var(--border-strong); color: var(--text); font-weight: 700; font-size: 14px;
+}
+
+.phq-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 18px 4px;
+  max-width: 1180px;
+  margin: 0 auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ptab {
+  padding: 9px 15px; border-radius: 999px; background: var(--surface);
+  border: 1.5px solid var(--border); color: var(--muted); font-weight: 700; font-size: 14px; white-space: nowrap;
+}
+.ptab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.phq-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 18px 36px;
+}
+
+.pcard {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+
+.pcard h2, .pcard h3 { margin: 0 0 8px; font-size: 17px; }
+.pmuted { color: var(--muted); font-size: 13.5px; }
+
+.pgrid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.pgrid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+@media (max-width: 860px) {
+  .pgrid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pgrid-2 { grid-template-columns: 1fr; }
+}
+
+.kpi {
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+.kpi-val { font-size: 28px; font-weight: 900; color: var(--accent); line-height: 1.1; }
+.kpi-lbl { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-top: 4px; }
+
+.pbadge {
+  display: inline-flex; align-items: center; padding: 4px 10px;
+  border-radius: 999px; font-size: 12px; font-weight: 800;
+  background: var(--accent-soft); color: var(--accent);
+}
+.pbadge.sage { background: var(--sage-soft); color: var(--sage); }
+.pbadge.amber { background: var(--amber-soft); color: var(--amber); }
+.pbadge.rose { background: var(--rose-soft); color: var(--rose); }
+
+.pgrid-14 {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.pstar-btn {
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface-soft);
+  flex-direction: column;
+  font-size: 12px;
+  font-weight: 800;
+}
+.pstar-btn.on { background: var(--sage); color: #fff; border-color: var(--sage); }
+
+.script-card {
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+
+.pcheck {
+  width: 100%;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  font-size: 14.5px;
+  font-weight: 700;
+  text-align: left;
+  margin-bottom: 8px;
+}
+.pcheck.done { background: var(--sage-soft); border-color: var(--sage); color: #064E3B; }
+
+.look-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.look-item {
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+}
+.look-item svg { width: 100%; height: auto; border-radius: 12px; display: block; margin-bottom: 8px; }
+
+.phq-toast {
+  position: fixed;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  right: 18px;
+  z-index: 90;
+  background: #0F172A;
+  color: #fff;
+  padding: 11px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+</style>
+</head>
+<body>
+  <div class="phq-shell">
+    <header class="phq-header">
+      <div class="phq-brand">
+        <span class="phq-logo" aria-hidden="true">🧭</span>
+        <div>
+          <h1>Parent Coach HQ</h1>
+          <div class="phq-sub" id="phq-sync-sub">Chloe's Atelier · Calm Boundaries & Growth Pulse</div>
+        </div>
+      </div>
+      <div class="phq-actions">
+        <button type="button" class="pbtn-primary" id="phq-refresh-btn">🔄 Refresh Cloud</button>
+        <label class="pbtn-soft" style="cursor:pointer">📂 Load JSON<input type="file" id="phq-json-file" accept=".json" style="display:none"></label>
+      </div>
+    </header>
+
+    <nav class="phq-tabs" id="phq-tabs" aria-label="Parent HQ Sections"></nav>
+
+    <main id="phq-main" class="phq-main"></main>
+  </div>
+
+  <div id="phq-toast" class="phq-toast hidden" aria-live="polite"></div>
+
+  <script>
+window.PARENT_DEFAULT_SCHEDULE = {"updatedAt": "", "student": [], "parent": []};
+</script>
+  <script>
+/* ==========================================================================
+   CHLOE'S ATELIER — Inline Vector Runway Avatar, Studio Backdrop & PNG Card
+   Zero external image dependencies — works identically on iPad, Chromebook,
+   Offline HTML, AND Mom & Dad's Parent Coach HQ Shared Lookbooks!
+   ========================================================================== */
+
+(function (global) {
+  'use strict';
+  const AT = (global.ChloeAtelier = global.ChloeAtelier || {});
+
+  const FALLBACK_PALETTE = {
+    skins: {
+      porcelain: ['#FFE7D6', '#F3CBB2'],
+      'warm-ivory': ['#F8D5B8', '#E3B693'],
+      honey: ['#E6B68A', '#CE9868'],
+      caramel: ['#C98D60', '#AE7349'],
+      chestnut: ['#9A6340', '#7F4D2F'],
+      espresso: ['#6B412B', '#522F1E']
+    },
+    hairColors: {
+      jet: ['#231F2A', '#48405A'],
+      'espresso-brown': ['#4B3328', '#785544'],
+      'caramel-swirl': ['#8D5B3C', '#B98360'],
+      'honey-blonde': ['#D4A86A', '#EED09B'],
+      'rose-milk': ['#E28DAA', '#F8B8CE'],
+      'lavender-mist': ['#9B87E8', '#C7B8FF'],
+      'cherry-cola': ['#6E2639', '#9F445C']
+    },
+    blush: { none: 'transparent', peach: '#FF9E94', rose: '#F47BA6', berry: '#D95D88', coral: '#FF8474' },
+    lips: { clear: '#E996A4', strawberry: '#E25C82', rosewood: '#B75B6B', 'peach-milk': '#E88B7A', cherry: '#C5355C', 'plum-tint': '#8D436D' },
+    shadow: { none: 'transparent', champagne: '#F3CFA5', 'rose-quartz': '#F1A6C2', 'lilac-spark': '#C4AEF7', mocha: '#B48369', 'sky-glitter': '#97D6FA' },
+    outfits: {
+      'coquette-cardigan': ['#F7B6CF', '#FFF6FA'],
+      'cheer-uniform': ['#1E3A8A', '#FBBF24'],
+      'cozy-sweater': ['#D8C8FA', '#FFFFFF'],
+      'y2k-cargo': ['#818CF8', '#E0E7FF'],
+      'pleated-prep': ['#334155', '#F472B6'],
+      'rose-sundress': ['#FDA4AF', '#FFE4E6'],
+      'denim-street': ['#3B82F6', '#FDE68A'],
+      'pastel-lounge': ['#86EFAC', '#ECFDF5'],
+      'velvet-gala': ['#4C1D95', '#FDE047'],
+      'pearl-runway': ['#F43F5E', '#FFF1F2']
+    },
+    backdrops: {
+      'boba-cafe': ['#FFE8F0', '#FDE2C8'],
+      'cheer-gym': ['#DBEAFE', '#FEF3C7'],
+      'cozy-vanity': ['#F5E9FF', '#FFE4F1'],
+      'rose-garden': ['#DCFCE7', '#FFE4EC'],
+      'neon-runway': ['#312E81', '#9D174D'],
+      'starlight-roof': ['#1E1B4B', '#4C1D95']
+    }
+  };
+
+  function esc(str) {
+    return String(str || '').replace(/[&<>"]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]));
+  }
+
+  function renderBackdrop(backdropId, uid) {
+    const cols = FALLBACK_PALETTE.backdrops[backdropId] || FALLBACK_PALETTE.backdrops['boba-cafe'];
+    let decor = '';
+    if (backdropId === 'boba-cafe') {
+      decor = '<circle cx="62" cy="70" r="26" fill="#FFFFFF" opacity="0.45"/><circle cx="242" cy="86" r="18" fill="#F9A8D4" opacity="0.35"/><path d="M22 280 Q150 250 278 280 L278 360 L22 360 Z" fill="#FFF7FB" opacity="0.5"/>';
+    } else if (backdropId === 'cheer-gym') {
+      decor = '<polygon points="45,45 52,63 70,63 55,74 61,92 45,81 29,92 35,74 20,63 38,63" fill="#FBBF24" opacity="0.55"/><polygon points="248,58 253,71 266,71 255,79 259,92 248,84 237,92 241,79 230,71 243,71" fill="#3B82F6" opacity="0.35"/><rect x="0" y="290" width="300" height="70" fill="#FDE68A" opacity="0.4"/>';
+    } else if (backdropId === 'rose-garden') {
+      decor = '<circle cx="48" cy="85" r="16" fill="#FB7185" opacity="0.45"/><circle cx="66" cy="72" r="12" fill="#FDA4AF" opacity="0.55"/><circle cx="246" cy="96" r="17" fill="#F43F5E" opacity="0.38"/><path d="M0 300 Q75 268 150 296 T300 290 L300 360 L0 360 Z" fill="#86EFAC" opacity="0.42"/>';
+    } else if (backdropId === 'neon-runway' || backdropId === 'starlight-roof') {
+      decor = '<circle cx="46" cy="54" r="2.5" fill="#FDE047"/><circle cx="92" cy="38" r="2" fill="#FFFFFF"/><circle cx="248" cy="52" r="3" fill="#F9A8D4"/><circle cx="222" cy="94" r="2" fill="#A5F3FC"/><path d="M40 360 L118 250 L182 250 L260 360 Z" fill="#F472B6" opacity="0.22"/><line x1="150" y1="0" x2="40" y2="360" stroke="#C4B5FD" stroke-opacity="0.18" stroke-width="2"/><line x1="150" y1="0" x2="260" y2="360" stroke="#F9A8D4" stroke-opacity="0.18" stroke-width="2"/>';
+    } else {
+      decor = '<circle cx="54" cy="64" r="22" fill="#FFFFFF" opacity="0.5"/><circle cx="248" cy="72" r="24" fill="#FFFFFF" opacity="0.45"/><path d="M36 46 L40 56 L50 60 L40 64 L36 74 L32 64 L22 60 L32 56 Z" fill="#C084FC" opacity="0.55"/>';
+    }
+    return (
+      '<defs><linearGradient id="bg-' + uid + '" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="' + cols[0] + '"/><stop offset="100%" stop-color="' + cols[1] + '"/>' +
+      '</linearGradient></defs>' +
+      '<rect x="0" y="0" width="300" height="360" rx="26" fill="url(#bg-' + uid + ')"/>' +
+      decor
+    );
+  }
+
+  function renderBackHair(hairId, hc, hi) {
+    if (hairId === 'cheer-pony') {
+      return '<path d="M168 62 C228 45 256 125 234 218 C222 182 214 134 185 104 Z" fill="' + hc + '"/><path d="M180 74 C218 76 236 130 226 184" fill="none" stroke="' + hi + '" stroke-width="6" stroke-linecap="round" opacity="0.55"/>';
+    }
+    if (hairId === 'space-buns') {
+      return '<circle cx="94" cy="74" r="26" fill="' + hc + '"/><circle cx="206" cy="74" r="26" fill="' + hc + '"/><circle cx="90" cy="66" r="9" fill="' + hi + '" opacity="0.38"/><circle cx="202" cy="66" r="9" fill="' + hi + '" opacity="0.38"/>';
+    }
+    if (hairId === 'bob') {
+      return '<path d="M84 128 C78 184 90 218 110 220 L190 220 C210 218 222 184 216 128 Z" fill="' + hc + '"/>';
+    }
+    if (hairId === 'braids') {
+      return '<g fill="' + hc + '"><ellipse cx="96" cy="186" rx="13" ry="18"/><ellipse cx="94" cy="214" rx="12" ry="17"/><ellipse cx="96" cy="242" rx="10" ry="15"/><ellipse cx="204" cy="186" rx="13" ry="18"/><ellipse cx="206" cy="214" rx="12" ry="17"/><ellipse cx="204" cy="242" rx="10" ry="15"/></g><circle cx="96" cy="256" r="5" fill="#F9A8D4"/><circle cx="204" cy="256" r="5" fill="#F9A8D4"/>';
+    }
+    if (hairId === 'wolf-cut') {
+      return '<path d="M78 124 C66 178 76 232 96 254 L106 234 L120 264 L180 264 L194 234 L204 254 C224 232 234 178 222 124 Z" fill="' + hc + '"/>';
+    }
+    if (hairId === 'sleek') {
+      return '<path d="M80 120 L74 286 Q150 296 226 286 L220 120 Z" fill="' + hc + '"/><path d="M92 146 L88 268" stroke="' + hi + '" stroke-width="5" opacity="0.35" stroke-linecap="round"/><path d="M208 146 L212 268" stroke="' + hi + '" stroke-width="5" opacity="0.35" stroke-linecap="round"/>';
+    }
+    // waves & half-ribbon
+    const ribbon = hairId === 'half-ribbon'
+      ? '<path d="M126 62 L150 76 L174 62 L166 84 L150 76 L134 84 Z" fill="#F472B6"/><circle cx="150" cy="76" r="6" fill="#FCE7F3"/>'
+      : '';
+    return '<path d="M82 124 C66 172 86 206 76 266 Q150 290 224 266 C214 206 234 172 218 124 Z" fill="' + hc + '"/><path d="M90 156 Q80 198 92 246" fill="none" stroke="' + hi + '" stroke-width="5" opacity="0.35" stroke-linecap="round"/>' + ribbon;
+  }
+
+  function renderFrontHair(hairId, hc, hi) {
+    return (
+      '<path d="M84 140 C84 74 114 54 150 54 C186 54 216 74 216 140 C206 106 184 88 150 92 C118 88 94 106 84 140 Z" fill="' + hc + '"/>' +
+      '<path d="M96 92 C116 68 156 64 188 78" fill="none" stroke="' + hi + '" stroke-width="5" stroke-linecap="round" opacity="0.45"/>' +
+      (hairId === 'wolf-cut'
+        ? '<path d="M96 104 Q112 130 122 118 M178 118 Q188 130 204 104" stroke="' + hc + '" stroke-width="10" stroke-linecap="round"/>'
+        : '<path d="M96 94 Q102 126 116 116 M184 116 Q198 126 204 94" stroke="' + hc + '" stroke-width="8" fill="none" stroke-linecap="round"/>')
+    );
+  }
+
+  function renderOutfit(outfitId) {
+    const c = FALLBACK_PALETTE.outfits[outfitId] || FALLBACK_PALETTE.outfits['coquette-cardigan'];
+    const p = c[0], a = c[1];
+    if (outfitId === 'cheer-uniform') {
+      return (
+        '<path d="M76 360 L92 256 Q150 238 208 256 L224 360 Z" fill="' + p + '"/>' +
+        '<path d="M108 252 L150 296 L192 252 L176 248 L150 274 L124 248 Z" fill="' + a + '"/>' +
+        '<path d="M96 292 L204 292" stroke="' + a + '" stroke-width="7"/>' +
+        '<path d="M93 304 L207 304" stroke="#FFFFFF" stroke-width="4"/>' +
+        '<text x="150" y="336" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,sans-serif" font-weight="800" font-size="18" letter-spacing="2">WSCA</text>'
+      );
+    }
+    if (outfitId === 'pearl-runway' || outfitId === 'velvet-gala') {
+      return (
+        '<path d="M70 360 L98 258 Q150 274 202 258 L230 360 Z" fill="' + p + '"/>' +
+        '<path d="M106 258 Q150 282 194 258" fill="none" stroke="' + a + '" stroke-width="5" stroke-dasharray="4 6" stroke-linecap="round"/>' +
+        '<polygon points="150,286 155,297 167,297 157,304 161,316 150,309 139,316 143,304 133,297 145,297" fill="' + a + '"/>'
+      );
+    }
+    if (outfitId === 'pleated-prep') {
+      return (
+        '<path d="M76 360 L92 256 Q150 242 208 256 L224 360 Z" fill="' + p + '"/>' +
+        '<polygon points="124,250 150,304 176,250" fill="#FFFFFF"/>' +
+        '<path d="M138 262 L150 274 L162 262 L156 280 L150 274 L144 280 Z" fill="' + a + '"/>'
+      );
+    }
+    // Coquette cardigan / cozy knit / y2k / rose sundress / loungewear
+    return (
+      '<path d="M74 360 L90 256 Q150 238 210 256 L226 360 Z" fill="' + p + '"/>' +
+      '<path d="M120 250 Q150 286 180 250 L184 360 L116 360 Z" fill="' + a + '" opacity="0.9"/>' +
+      '<circle cx="150" cy="286" r="4.5" fill="' + p + '"/><circle cx="150" cy="308" r="4.5" fill="' + p + '"/><circle cx="150" cy="330" r="4.5" fill="' + p + '"/>' +
+      (outfitId === 'coquette-cardigan' || outfitId === 'rose-sundress'
+        ? '<path d="M136 270 L150 279 L164 270 L158 286 L150 279 L142 286 Z" fill="#F472B6"/>'
+        : '')
+    );
+  }
+
+  function renderAccessory(accId) {
+    if (!accId || accId === 'none') return '';
+    if (accId === 'cheer-bow') {
+      return '<g transform="translate(150,58)"><path d="M-36,-14 L0,2 L-32,18 Z" fill="#FBBF24" stroke="#1E3A8A" stroke-width="2.5"/><path d="M36,-14 L0,2 L32,18 Z" fill="#FBBF24" stroke="#1E3A8A" stroke-width="2.5"/><circle cx="0" cy="2" r="8" fill="#1E3A8A"/><circle cx="-18" cy="2" r="2.5" fill="#FFF"/><circle cx="18" cy="2" r="2.5" fill="#FFF"/></g>';
+    }
+    if (accId === 'boba-cup') {
+      return '<g transform="translate(216,258)"><rect x="14" y="-14" width="6" height="22" rx="3" fill="#F472B6" transform="rotate(10 17 -3)"/><path d="M4,8 L34,8 L30,52 L8,52 Z" fill="#FDE68A" stroke="#78350F" stroke-width="2"/><ellipse cx="19" cy="8" rx="16" ry="5" fill="#FFFFFF" stroke="#78350F" stroke-width="2"/><circle cx="13" cy="43" r="3" fill="#451A03"/><circle cx="20" cy="46" r="3" fill="#451A03"/><circle cx="25" cy="42" r="3" fill="#451A03"/><circle cx="17" cy="37" r="2.5" fill="#451A03"/></g>';
+    }
+    if (accId === 'pearl-clips') {
+      return '<g fill="#FFFDF9" stroke="#E2D4EC" stroke-width="1.2"><circle cx="104" cy="108" r="4.5"/><circle cx="114" cy="103" r="4.5"/><circle cx="196" cy="108" r="4.5"/><circle cx="186" cy="103" r="4.5"/></g>';
+    }
+    if (accId === 'headphones') {
+      return '<path d="M84 146 C84 56 216 56 216 146" fill="none" stroke="#C4B5FD" stroke-width="9" stroke-linecap="round"/><rect x="70" y="138" width="18" height="36" rx="9" fill="#F9A8D4" stroke="#A78BFA" stroke-width="2"/><rect x="212" y="138" width="18" height="36" rx="9" fill="#F9A8D4" stroke="#A78BFA" stroke-width="2"/>';
+    }
+    if (accId === 'cat-shades') {
+      return '<g opacity="0.92"><path d="M104 144 L144 148 Q144 166 124 166 Q106 166 104 144 Z" fill="#1E1B4B" stroke="#F472B6" stroke-width="2.5"/><path d="M196 144 L156 148 Q156 166 176 166 Q194 166 196 144 Z" fill="#1E1B4B" stroke="#F472B6" stroke-width="2.5"/><line x1="144" y1="150" x2="156" y2="150" stroke="#F472B6" stroke-width="2.5"/></g>';
+    }
+    if (accId === 'rose-bouquet') {
+      return '<g transform="translate(212,262)"><path d="M8,22 L32,22 L24,56 L16,56 Z" fill="#FCE7F3" stroke="#EC4899" stroke-width="2"/><circle cx="14" cy="16" r="9" fill="#FB7185"/><circle cx="26" cy="15" r="9" fill="#F43F5E"/><circle cx="20" cy="8" r="8" fill="#FDA4AF"/><ellipse cx="7" cy="22" rx="6" ry="3" fill="#4ADE80" transform="rotate(-25 7 22)"/><ellipse cx="33" cy="22" rx="6" ry="3" fill="#4ADE80" transform="rotate(25 33 22)"/></g>';
+    }
+    if (accId === 'gold-hoops') {
+      return '<circle cx="91" cy="176" r="9" fill="none" stroke="#FBBF24" stroke-width="3"/><circle cx="209" cy="176" r="9" fill="none" stroke="#FBBF24" stroke-width="3"/>';
+    }
+    if (accId === 'mini-tote') {
+      return '<g transform="translate(206,274)"><path d="M10,8 C10,-6 32,-6 32,8" fill="none" stroke="#9D174D" stroke-width="3"/><rect x="4" y="8" width="34" height="32" rx="8" fill="#F9A8D4" stroke="#9D174D" stroke-width="2"/><line x1="15" y1="8" x2="15" y2="40" stroke="#FCE7F3" stroke-width="1.5"/><line x1="27" y1="8" x2="27" y2="40" stroke="#FCE7F3" stroke-width="1.5"/><circle cx="21" cy="24" r="3.5" fill="#FDE047"/></g>';
+    }
+    return '';
+  }
+
+  function renderStickers(stickerId) {
+    if (!stickerId || stickerId === 'none') return '';
+    if (stickerId === 'stars') {
+      return '<text x="108" y="179" font-size="11" fill="#FDE047">✦</text><text x="184" y="179" font-size="11" fill="#FDE047">✦</text>';
+    }
+    if (stickerId === 'hearts') {
+      return '<text x="108" y="180" font-size="10" fill="#FB7185">♥</text><text x="184" y="180" font-size="10" fill="#FB7185">♥</text>';
+    }
+    if (stickerId === 'pearls') {
+      return '<circle cx="111" cy="174" r="2.6" fill="#FFFFFF"/><circle cx="117" cy="178" r="2" fill="#FFFFFF"/><circle cx="189" cy="174" r="2.6" fill="#FFFFFF"/><circle cx="183" cy="178" r="2" fill="#FFFFFF"/>';
+    }
+    if (stickerId === 'bow-gem') {
+      return '<text x="182" y="181" font-size="11" fill="#C084FC">🎀</text>';
+    }
+    return '';
+  }
+
+  function renderAvatarSvg(avatar, opts) {
+    const av = Object.assign({
+      skin: 'warm-ivory', hair: 'waves', hairColor: 'jet', blush: 'rose',
+      lip: 'strawberry', eyeshadow: 'rose-quartz', eyeliner: true, sticker: 'stars',
+      outfit: 'coquette-cardigan', accessory: 'boba-cup', backdrop: 'boba-cafe'
+    }, avatar || {});
+    const uid = (opts && opts.uid) || Math.random().toString(36).slice(2, 7);
+    const skin = FALLBACK_PALETTE.skins[av.skin] || FALLBACK_PALETTE.skins['warm-ivory'];
+    const hair = FALLBACK_PALETTE.hairColors[av.hairColor] || FALLBACK_PALETTE.hairColors.jet;
+    const blushCol = FALLBACK_PALETTE.blush[av.blush] || 'transparent';
+    const lipCol = FALLBACK_PALETTE.lips[av.lip] || '#E25C82';
+    const shCol = FALLBACK_PALETTE.shadow[av.eyeshadow] || 'transparent';
+    const cls = (opts && opts.className) ? ' class="' + esc(opts.className) + '"' : '';
+
+    return (
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360"' + cls + ' role="img" aria-label="Chloe Atelier Runway Avatar">' +
+      renderBackdrop(av.backdrop, uid) +
+      renderBackHair(av.hair, hair[0], hair[1]) +
+      // Neck & shoulders
+      '<rect x="134" y="206" width="32" height="44" rx="14" fill="' + skin[1] + '"/>' +
+      renderOutfit(av.outfit) +
+      // Ears
+      '<circle cx="94" cy="160" r="10" fill="' + skin[1] + '"/>' +
+      '<circle cx="206" cy="160" r="10" fill="' + skin[1] + '"/>' +
+      // Head
+      '<ellipse cx="150" cy="150" rx="56" ry="64" fill="' + skin[0] + '"/>' +
+      // Eyeshadow
+      (shCol !== 'transparent'
+        ? '<ellipse cx="127" cy="147" rx="15" ry="9" fill="' + shCol + '" opacity="0.62"/><ellipse cx="173" cy="147" rx="15" ry="9" fill="' + shCol + '" opacity="0.62"/>'
+        : '') +
+      // Brows
+      '<path d="M113 135 Q127 129 140 135" fill="none" stroke="' + hair[0] + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M160 135 Q173 129 187 135" fill="none" stroke="' + hair[0] + '" stroke-width="3" stroke-linecap="round"/>' +
+      // Eyes
+      '<ellipse cx="127" cy="153" rx="9" ry="10.5" fill="#231F2A"/>' +
+      '<ellipse cx="173" cy="153" rx="9" ry="10.5" fill="#231F2A"/>' +
+      '<circle cx="124" cy="149" r="3.2" fill="#FFFFFF"/><circle cx="131" cy="157" r="1.5" fill="#FFFFFF"/>' +
+      '<circle cx="170" cy="149" r="3.2" fill="#FFFFFF"/><circle cx="177" cy="157" r="1.5" fill="#FFFFFF"/>' +
+      // Winged eyeliner
+      (av.eyeliner
+        ? '<path d="M115 149 Q126 141 137 147 M115 149 L109 144" fill="none" stroke="#181220" stroke-width="2.6" stroke-linecap="round"/><path d="M163 147 Q174 141 185 149 M185 149 L191 144" fill="none" stroke="#181220" stroke-width="2.6" stroke-linecap="round"/>'
+        : '') +
+      // Blush
+      (blushCol !== 'transparent'
+        ? '<ellipse cx="112" cy="171" rx="13" ry="7.5" fill="' + blushCol + '" opacity="0.48"/><ellipse cx="188" cy="171" rx="13" ry="7.5" fill="' + blushCol + '" opacity="0.48"/>'
+        : '') +
+      // Cute nose & glossy smile
+      '<path d="M148 166 Q150 170 153 166" fill="none" stroke="' + skin[1] + '" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M137 183 Q150 194 163 183 Q150 187 137 183 Z" fill="' + lipCol + '"/>' +
+      '<path d="M144 185 Q150 188 156 185" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>' +
+      renderStickers(av.sticker) +
+      renderFrontHair(av.hair, hair[0], hair[1]) +
+      renderAccessory(av.accessory) +
+      '</svg>'
+    );
+  }
+
+  /**
+   * Renders a high-res 900x1200 Lookbook Magazine PNG Data URL via Canvas
+   * for iPad Save-to-Photos Share Sheet / Long-Press Modal & Chromebook Download!
+   */
+  function renderLookbookPng(look) {
+    return new Promise((resolve, reject) => {
+      try {
+        const svgStr = renderAvatarSvg(look.avatar || {}, { uid: 'png' });
+        const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+        const img = new Image();
+        img.onload = function () {
+          try {
+            const canvas = global.document.createElement('canvas');
+            canvas.width = 900;
+            canvas.height = 1200;
+            const c = canvas.getContext('2d');
+            // Card frame gradient
+            const grad = c.createLinearGradient(0, 0, 900, 1200);
+            grad.addColorStop(0, '#FFF5F9');
+            grad.addColorStop(1, '#F3E8FF');
+            c.fillStyle = grad;
+            c.fillRect(0, 0, 900, 1200);
+
+            // Header badge
+            c.fillStyle = '#7C3AED';
+            c.font = 'bold 34px -apple-system, BlinkMacSystemFont, sans-serif';
+            c.textAlign = 'center';
+            c.fillText("CHLOE'S ATELIER · LOOKBOOK", 450, 74);
+
+            // Avatar portrait centered
+            c.drawImage(img, 105, 110, 690, 828);
+
+            // Title & Theme footer
+            c.fillStyle = '#2E1065';
+            c.font = 'bold 46px -apple-system, BlinkMacSystemFont, sans-serif';
+            c.fillText(String(look.title || 'My Runway Look').slice(0, 32), 450, 1020);
+
+            c.fillStyle = '#7E22CE';
+            c.font = '600 28px -apple-system, BlinkMacSystemFont, sans-serif';
+            const sub = (look.themeTitle ? 'Theme: ' + look.themeTitle + '  ·  ' : '') + (look.score ? 'Style Harmony ' + look.score + '/100 ✨' : 'Original Style ✨');
+            c.fillText(sub, 450, 1076);
+
+            c.fillStyle = '#9D174D';
+            c.font = '500 22px -apple-system, BlinkMacSystemFont, sans-serif';
+            c.fillText('Created in Chloe\'s Atelier Studio', 450, 1140);
+
+            URL.revokeObjectURL(url);
+            resolve(canvas.toDataURL('image/png'));
+          } catch (err) {
+            URL.revokeObjectURL(url);
+            reject(err);
+          }
+        };
+        img.onerror = function (err) {
+          URL.revokeObjectURL(url);
+          reject(err);
+        };
+        img.src = url;
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  AT.avatarSvg = {
+    render: renderAvatarSvg,
+    renderLookbookPng: renderLookbookPng
+  };
+})(window);
+
+</script>
+  <script>
+/* ==========================================================================
+   PARENT COACH HQ — Read-Only Encrypted Report Viewer + 2-Week Token Ladder
+   + Parent Co-Regulation & Habit Coach + Clinical Calendar + Shared Lookbooks
+   ========================================================================== */
+
+(function (global) {
+  'use strict';
+
+  const LOCAL_KEY = 'chloe_parent_coach_v1';
+  const TABS = [
+    { id: 'pulse', label: '📊 Growth Pulse' },
+    { id: 'token', label: '⭐ 2-Week Ladder' },
+    { id: 'coach', label: '🧭 Parent Coach' },
+    { id: 'calendar', label: '📅 Clinical & School' },
+    { id: 'looks', label: '🎀 Shared Looks' }
+  ];
+
+  const POCKET_SCRIPTS = [
+    {
+      title: '1. 60-Second Stop-Arguing Boundary (停吵 60 秒边界)',
+      when: 'When your teen raises her voice, debates "no", or pushes back',
+      say: '"I hear you are really frustrated right now. I am not going to argue. Let\'s both take 15 minutes to cool down, and we can talk calmly later."',
+      tip: 'Say it ONCE calmly, then physically step out of the room. Zero lectures for 20 minutes — arguing feeds escalation.'
+    },
+    {
+      title: '2. Two-Departure Morning Protocol (早晨两班车不催促)',
+      when: 'School mornings (6:10 wake → 8:05 car departure)',
+      say: '"Car leaves at 8:05. You can bring your makeup pouch in the car and grab a snack. I love you — see you by the door at 8:03."',
+      tip: 'No repeated countdown nagging. Let her vanity iPad timer pace her while you keep the hallway calm and steady.'
+    },
+    {
+      title: '3. Handling "No" on Spending or Device Demands (平静温和地坚持"不")',
+      when: 'Demands for big purchases or unplanned upgrades',
+      say: '"Our answer is still pause for right now. It is not about punishing you — we want to see steady respectful days and routines first. You can earn toward our 2-week goal."',
+      tip: 'Avoid saying "we can\'t afford it" or comparing to classmates. Keep it steady, warm, and short — aligned with your support team.'
+    },
+    {
+      title: '4. Shame-Free 1-Sentence Repair (冲突后自然修复)',
+      when: '1–2 hours after a hard moment once everyone is calm',
+      say: '"Hey, earlier was rough for both of us. I care about you and I want us on the same team. Want some fruit or tea?"',
+      tip: 'No re-litigating who was right. Short warmth models emotional maturity better than any speech.'
+    },
+    {
+      title: '5. Parent Tag-Team Calm Tap-Out (父母接力降温)',
+      when: 'When either parent feels their own heart rate spiking',
+      say: '"I need a 10-minute breather so I don\'t snap — can you hold steady while I step outside?"',
+      tip: 'Protecting your own nervous system protects your teen and siblings too.'
+    }
+  ];
+
+  const PARENT_HABITS = [
+    { key: 'warm3', label: '3 Warm Zero-Agenda Touches (smile, snack, compliment — zero chores/grades talk)' },
+    { key: 'disengage', label: '60-Second Disengage (avoided a 20+ minute debate when tension rose)' },
+    { key: 'siblings', label: '10-Min Protected Check-In with Younger Siblings' },
+    { key: 'note', label: 'Encouraging Note / Positive Observation (noticing effort, not perfection)' }
+  ];
+
+  let activeTab = 'pulse';
+  let loadedReports = []; // decrypted reports from cloud or JSON file
+  let loadedSchedule = global.PARENT_DEFAULT_SCHEDULE || { student: [], parent: [] };
+
+  function todayIso() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function loadLocal() {
+    try {
+      const raw = global.localStorage && global.localStorage.getItem(LOCAL_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return {
+      sync: { endpoint: '', readerToken: '', reportKey: '', lastSyncAt: 0, lastError: '' },
+      tokenCycle: {
+        focusArea: 'Respect & Accepting "No" Calmly',
+        rewardName: 'Small Earned 2-Week Reward (e.g., $15-$20 craft/boba/hobby outing)',
+        verifiedDays: [],
+        notes: ''
+      },
+      parentHabits: {}
+    };
+  }
+
+  let local = loadLocal();
+
+  function saveLocal() {
+    try {
+      if (global.localStorage) global.localStorage.setItem(LOCAL_KEY, JSON.stringify(local));
+    } catch (_) {}
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('phq-toast');
+    if (!el) return;
+    el.textContent = String(msg || '');
+    el.classList.remove('hidden');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.add('hidden'), 2800);
+  }
+
+  // Crypto helpers matching student crypto-sync.js
+  function b64uDecode(str) {
+    const pad = '='.repeat((4 - (str.length % 4)) % 4);
+    const bin = atob(str.replace(/-/g, '+').replace(/_/g, '/') + pad);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  async function decryptJson(blobB64u, b64uKey, aadText) {
+    const key = await global.crypto.subtle.importKey('raw', b64uDecode(b64uKey), 'AES-GCM', false, ['decrypt']);
+    const buf = b64uDecode(blobB64u);
+    const plain = await global.crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: buf.slice(0, 12), additionalData: new TextEncoder().encode(aadText) },
+      key,
+      buf.slice(12)
+    );
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+
+  function isGasHost() {
+    return typeof global.google !== 'undefined' && global.google && global.google.script && global.google.script.run;
+  }
+
+  async function callBackend(endpoint, payload) {
+    if (isGasHost()) {
+      return new Promise((resolve, reject) => {
+        global.google.script.run
+          .withSuccessHandler((res) => {
+            const parsed = typeof res === 'string' ? JSON.parse(res) : res;
+            if (parsed && parsed.ok) resolve(parsed);
+            else reject(new Error((parsed && parsed.error) || 'Apps Script error'));
+          })
+          .withFailureHandler((err) => reject(err))
+          .apiCall(JSON.stringify(payload));
+      });
+    }
+    if (!endpoint) throw new Error('No cloud endpoint configured');
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      redirect: 'follow',
+      credentials: 'omit',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || 'Sync rejected');
+    return data;
+  }
+
+  function applyViewHash(rawHash) {
+    const h = String(rawHash || '').replace(/^#/, '');
+    if (!h || h.indexOf('view=') === -1) return false;
+    const params = new URLSearchParams(h);
+    const vw = params.get('view');
+    const ep = params.get('ep');
+    if (!vw || vw.indexOf('.') === -1) return false;
+    const parts = vw.split('.');
+    if (parts[0].length < 16 || parts[1].length < 32) return false;
+    local.sync.readerToken = parts[0];
+    local.sync.reportKey = parts[1];
+    if (ep) local.sync.endpoint = ep;
+    saveLocal();
+    const nav = global.navigator || {};
+    const isApple = /iPad|iPhone|iPod/i.test(nav.userAgent || '') || (nav.platform === 'MacIntel' && (nav.maxTouchPoints || 0) > 1);
+    const standalone = !!(nav.standalone || (global.matchMedia && global.matchMedia('(display-mode: standalone)').matches));
+    if (!(isApple && !standalone && !isGasHost())) {
+      try {
+        if (global.google && global.google.script && global.google.script.history) {
+          global.google.script.history.replace(null, null, '');
+        } else if (global.history && global.history.replaceState) {
+          global.history.replaceState(null, '', global.location.pathname + global.location.search);
+        }
+      } catch (_) {}
+    }
+    return true;
+  }
+
+  async function refreshCloud() {
+    if (!local.sync.readerToken || !local.sync.reportKey) {
+      toast('Not paired to cloud yet — open your Parent HQ pairing link or load a Safe JSON report.');
+      return;
+    }
+    try {
+      const res = await callBackend(local.sync.endpoint, { op: 'read_all', token: local.sync.readerToken });
+      const decrypted = [];
+      for (const dev of (res.devices || [])) {
+        try {
+          const aad = 'atelier-report-v1/' + dev.deviceId + '/' + dev.rev;
+          const rep = await decryptJson(dev.blob, local.sync.reportKey, aad);
+          decrypted.push({ deviceId: dev.deviceId, receivedAt: dev.receivedAt, report: rep });
+        } catch (_) {}
+      }
+      loadedReports = decrypted.sort((a, b) => String(b.receivedAt).localeCompare(String(a.receivedAt)));
+      if (res.scheduleParent && res.scheduleParent.blob) {
+        try {
+          const sAad = 'atelier-schedule-parent-v1/' + res.scheduleParent.rev;
+          loadedSchedule = await decryptJson(res.scheduleParent.blob, local.sync.reportKey, sAad);
+        } catch (_) {}
+      }
+      local.sync.lastSyncAt = Date.now();
+      local.sync.lastError = '';
+      saveLocal();
+      toast('Refreshed ' + loadedReports.length + ' device report(s) safely ☁️');
+      render();
+    } catch (err) {
+      local.sync.lastError = err && err.message ? err.message : 'Sync unavailable';
+      saveLocal();
+      toast(local.sync.lastError);
+      render();
+    }
+  }
+
+  function aggregateReports() {
+    if (!loadedReports.length) return null;
+    // Take max across Chloe's synced devices (iPad + Chromebook) + union sharedLooks
+    const rep = {
+      rank: { lv: 1, title: 'Runway Dreamer', xp: 0, bounceBackXp: 0 },
+      streakDays: 0,
+      gemsSaved: 0,
+      routines: { morningCount: 0, eveningCount: 0, fiveMinStarts: 0, twoWeekFocus: 'Daily Routines', twoWeekSelfChecked: 0 },
+      calmTools: { breathingSessions: 0, coldResets: 0, groundingScans: 0, ventDissolves: 0, totalResets: 0, scenariosCompleted: 0 },
+      hobbies: { totalMinutes: 0, roses: 1, fish: 1, breakdown: {} },
+      academics: {
+        sprintsSolved: 0, soloSolves: 0, hintsUsed: 0, slopeChallenges: 0, essayBuildersUsed: 0,
+        mandarinMatches: 0, flaggedCount: 0, mathPillarsMastered: 0, balanceSolved: 0,
+        signTrapBestCombo: 0, reelsWatched: 0, mandarinUnit4Orders: 0, mandarinUnit3Done: 0, hanziTraced: 0
+      },
+      sharedLooks: []
+    };
+    const lookMap = new Map();
+    loadedReports.forEach((entry) => {
+      const r = entry.report;
+      if (!r) return;
+      if ((r.rank && r.rank.xp || 0) >= rep.rank.xp) rep.rank = Object.assign({}, r.rank);
+      rep.streakDays = Math.max(rep.streakDays, r.streakDays || 0);
+      rep.gemsSaved = Math.max(rep.gemsSaved, r.gemsSaved || 0);
+      if (r.routines) {
+        rep.routines.morningCount = Math.max(rep.routines.morningCount, r.routines.morningCount || 0);
+        rep.routines.eveningCount = Math.max(rep.routines.eveningCount, r.routines.eveningCount || 0);
+        rep.routines.fiveMinStarts = Math.max(rep.routines.fiveMinStarts, r.routines.fiveMinStarts || 0);
+        rep.routines.twoWeekSelfChecked = Math.max(rep.routines.twoWeekSelfChecked, r.routines.twoWeekSelfChecked || 0);
+        if (r.routines.twoWeekFocus) rep.routines.twoWeekFocus = r.routines.twoWeekFocus;
+      }
+      if (r.calmTools) {
+        rep.calmTools.breathingSessions = Math.max(rep.calmTools.breathingSessions, r.calmTools.breathingSessions || 0);
+        rep.calmTools.coldResets = Math.max(rep.calmTools.coldResets, r.calmTools.coldResets || 0);
+        rep.calmTools.groundingScans = Math.max(rep.calmTools.groundingScans, r.calmTools.groundingScans || 0);
+        rep.calmTools.ventDissolves = Math.max(rep.calmTools.ventDissolves, r.calmTools.ventDissolves || 0);
+        rep.calmTools.totalResets = Math.max(rep.calmTools.totalResets, r.calmTools.totalResets || 0);
+        rep.calmTools.scenariosCompleted = Math.max(rep.calmTools.scenariosCompleted, r.calmTools.scenariosCompleted || 0);
+      }
+      if (r.hobbies) {
+        rep.hobbies.totalMinutes = Math.max(rep.hobbies.totalMinutes, r.hobbies.totalMinutes || 0);
+        rep.hobbies.roses = Math.max(rep.hobbies.roses, r.hobbies.roses || 1);
+        rep.hobbies.fish = Math.max(rep.hobbies.fish, r.hobbies.fish || 1);
+      }
+      if (r.academics) {
+        rep.academics.sprintsSolved = Math.max(rep.academics.sprintsSolved, r.academics.sprintsSolved || 0);
+        rep.academics.soloSolves = Math.max(rep.academics.soloSolves, r.academics.soloSolves || 0);
+        rep.academics.hintsUsed = Math.max(rep.academics.hintsUsed, r.academics.hintsUsed || 0);
+        rep.academics.slopeChallenges = Math.max(rep.academics.slopeChallenges, r.academics.slopeChallenges || 0);
+        rep.academics.essayBuildersUsed = Math.max(rep.academics.essayBuildersUsed, r.academics.essayBuildersUsed || 0);
+        rep.academics.mandarinMatches = Math.max(rep.academics.mandarinMatches, r.academics.mandarinMatches || 0);
+        rep.academics.flaggedCount = Math.max(rep.academics.flaggedCount, r.academics.flaggedCount || 0);
+        rep.academics.mathPillarsMastered = Math.max(rep.academics.mathPillarsMastered, r.academics.mathPillarsMastered || 0);
+        rep.academics.balanceSolved = Math.max(rep.academics.balanceSolved, r.academics.balanceSolved || 0);
+        rep.academics.signTrapBestCombo = Math.max(rep.academics.signTrapBestCombo, r.academics.signTrapBestCombo || 0);
+        rep.academics.reelsWatched = Math.max(rep.academics.reelsWatched, r.academics.reelsWatched || 0);
+        rep.academics.mandarinUnit4Orders = Math.max(rep.academics.mandarinUnit4Orders, r.academics.mandarinUnit4Orders || 0);
+        rep.academics.mandarinUnit3Done = Math.max(rep.academics.mandarinUnit3Done, r.academics.mandarinUnit3Done || 0);
+        rep.academics.hanziTraced = Math.max(rep.academics.hanziTraced, r.academics.hanziTraced || 0);
+      }
+      (r.sharedLooks || []).forEach((lk) => { if (lk && lk.id) lookMap.set(lk.id, lk); });
+    });
+    rep.sharedLooks = Array.from(lookMap.values());
+    return rep;
+  }
+
+  function buildClinicalSummaryText(agg) {
+    const tc = local.tokenCycle;
+    const lines = [
+      'Weekly Growth & Home Habit Update (' + todayIso() + ')',
+      '2-Week Token Focus: ' + tc.focusArea,
+      'Parent-Verified Token Days: ' + tc.verifiedDays.length + ' / 14',
+      'Planned Earned Reward: ' + tc.rewardName
+    ];
+    if (agg) {
+      lines.push(
+        'Daily Routines: ' + agg.routines.morningCount + ' morning completions, ' + agg.routines.eveningCount + ' night-before prep days, ' + agg.routines.fiveMinStarts + ' 5-min task starts.',
+        'Self-Regulation & Life Skills: ' + agg.calmTools.totalResets + ' calm reset tool uses, ' + agg.calmTools.scenariosCompleted + ' decision scenarios practiced.',
+        'Off-Screen Hobbies: ' + agg.hobbies.totalMinutes + ' mins logged (rose garden / fish tank / cheer / creative arts).',
+        'Math Foundation Quest: ' + agg.academics.mathPillarsMastered + '/7 foundation pillars mastered, ' + agg.academics.balanceSolved + ' balance equations solved, Sign-Trap best combo ' + agg.academics.signTrapBestCombo + ', ' + agg.academics.reelsWatched + ' concept reels watched.',
+        'Mandarin II Studio: ' + agg.academics.mandarinUnit4Orders + '/6 Unit 4 fitting orders, ' + agg.academics.mandarinUnit3Done + '/8 Unit 3 directions, ' + agg.academics.hanziTraced + '/20 Hanzi characters traced on pad, ' + agg.academics.mandarinMatches + ' matches.',
+        'Other Sprints: ' + agg.academics.sprintsSolved + ' solved (' + agg.academics.soloSolves + ' solo, ' + agg.academics.hintsUsed + ' hints), ' + agg.academics.essayBuildersUsed + ' English paragraph builds.'
+      );
+    }
+    if (tc.notes && tc.notes.trim()) lines.push('Parent Notes: ' + tc.notes.trim());
+    return lines.join('\n');
+  }
+
+  function render() {
+    const sub = document.getElementById('phq-sync-sub');
+    if (sub) {
+      sub.textContent = local.sync.lastSyncAt
+        ? 'Synced ' + new Date(local.sync.lastSyncAt).toLocaleString() + ' · ' + loadedReports.length + ' device(s)'
+        : 'Chloe\'s Atelier · Calm Boundaries & Growth Pulse';
+    }
+
+    const tabsEl = document.getElementById('phq-tabs');
+    tabsEl.innerHTML = TABS.map((t) =>
+      '<button type="button" class="ptab' + (activeTab === t.id ? ' active' : '') + '" data-ptab="' + t.id + '">' + t.label + '</button>'
+    ).join('');
+    tabsEl.querySelectorAll('[data-ptab]').forEach((b) => {
+      b.addEventListener('click', () => { activeTab = b.getAttribute('data-ptab'); render(); });
+    });
+
+    const main = document.getElementById('phq-main');
+    const agg = aggregateReports();
+
+    if (activeTab === 'pulse') {
+      main.innerHTML =
+        '<div class="pcard">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">' +
+            '<h2>📊 Chloe\'s Safe Growth Pulse</h2>' +
+            '<span class="pbadge sage">🔒 Private Journal & Mood Never Synced</span>' +
+          '</div>' +
+          '<p class="pmuted" style="margin-top:0">Shows safe habit, routine, calm-tool count, hobby, and study sprint activity across Chloe\'s iPad and Chromebook. Private reflections stay strictly on Chloe\'s device so she trusts her Atelier.</p>' +
+          (agg ? (
+            '<div class="pgrid-4">' +
+              '<div class="kpi"><div class="kpi-val">' + agg.routines.fiveMinStarts + '</div><div class="kpi-lbl">5-Min Quick Starts</div></div>' +
+              '<div class="kpi"><div class="kpi-val">' + agg.calmTools.totalResets + '</div><div class="kpi-lbl">Calm Tool Uses</div></div>' +
+              '<div class="kpi"><div class="kpi-val">' + agg.hobbies.totalMinutes + 'm</div><div class="kpi-lbl">Off-Screen Hobbies</div></div>' +
+              '<div class="kpi"><div class="kpi-val">' + agg.academics.sprintsSolved + '</div><div class="kpi-lbl">9th Grade Sprints</div></div>' +
+            '</div>' +
+            '<div class="pgrid-2" style="margin-top:14px">' +
+              '<div class="script-card">' +
+                '<strong>✨ Routines & Life Skills</strong>' +
+                '<div class="pmuted" style="margin-top:6px">Morning Runway Days: <strong>' + agg.routines.morningCount + '</strong> · Evening Prep Days: <strong>' + agg.routines.eveningCount + '</strong><br>' +
+                'Choice Scenarios Practiced: <strong>' + agg.calmTools.scenariosCompleted + ' / 8</strong> · Star Gems Saved: <strong>' + agg.gemsSaved + '</strong><br>' +
+                'Current Rank: <strong>Lv. ' + agg.rank.lv + ' ' + esc(agg.rank.title) + '</strong> (Bounce-Back XP: ' + (agg.rank.bounceBackXp || 0) + ')</div>' +
+              '</div>' +
+              '<div class="script-card">' +
+                '<strong>📚 Math Foundations & Mandarin II Studio</strong>' +
+                '<div class="pmuted" style="margin-top:6px">Math Foundation Pillars: <strong>' + agg.academics.mathPillarsMastered + ' / 7</strong> · Balance Equations: <strong>' + agg.academics.balanceSolved + '</strong> · Sign-Trap Best: <strong>' + agg.academics.signTrapBestCombo + '</strong><br>' +
+                'Mandarin II: <strong>' + agg.academics.mandarinUnit4Orders + '/6</strong> Unit 4 Orders · <strong>' + agg.academics.mandarinUnit3Done + '/8</strong> Unit 3 Dirs · <strong>' + agg.academics.hanziTraced + '/20</strong> Hanzi Traced<br>' +
+                'Concept Reels Watched: <strong>' + agg.academics.reelsWatched + '</strong> · English Builders: <strong>' + agg.academics.essayBuildersUsed + '</strong> · Sprints: <strong>' + agg.academics.sprintsSolved + '</strong></div>' +
+              '</div>' +
+            '</div>'
+          ) : (
+            '<div class="script-card"><strong>Waiting for Chloe\'s first synced session (or click "📂 Load JSON" above to view an offline Safe Report file).</strong><div class="pmuted" style="margin-top:4px">Once Chloe uses Chloe\'s Atelier on her paired iPad or Chromebook, her safe progress metrics will automatically show up here.</div></div>'
+          )) +
+        '</div>';
+    } else if (activeTab === 'token') {
+      const tc = local.tokenCycle;
+      main.innerHTML =
+        '<div class="pcard">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+            '<h2>⭐ 2-Week Token Economy (Parent Verification)</h2>' +
+            '<span class="pbadge sage">' + tc.verifiedDays.length + ' / 14 Verified Days</span>' +
+          '</div>' +
+          '<p class="pmuted" style="margin-top:4px">Aligned with your 2-week support team plan: focus on <strong>1 concrete area per 2-week cycle</strong> with a realistic earned reward — keeping in-app Star Gems fun while parents calmly verify real-world follow-through.</p>' +
+          '<div class="pgrid-2" style="margin-bottom:10px">' +
+            '<div><label class="pmuted">Active 2-Week Focus Area</label><select id="tc-focus">' +
+              ['Respect & Accepting "No" Calmly', 'Parent Relationship & Warmth', 'Daily Home Routines (Morning/Night)'].map((opt) =>
+                '<option value="' + esc(opt) + '"' + (tc.focusArea === opt ? ' selected' : '') + '>' + esc(opt) + '</option>'
+              ).join('') +
+            '</select></div>' +
+            '<div><label class="pmuted">Earned 2-Week Reward (No Phone)</label><input type="text" id="tc-reward" value="' + esc(tc.rewardName) + '"></div>' +
+          '</div>' +
+          '<div class="pgrid-14">' +
+            Array.from({ length: 14 }, (_, idx) => {
+              const d = idx + 1;
+              const on = tc.verifiedDays.indexOf(d) !== -1;
+              return '<button type="button" class="pstar-btn' + (on ? ' on' : '') + '" data-pday="' + d + '"><span>' + (on ? '★' : '☆') + '</span><span>D' + d + '</span></button>';
+            }).join('') +
+          '</div>' +
+          '<textarea id="tc-notes" rows="3" placeholder="Brief factual observations for your support team or doctor (e.g., handled no calmly Tue, prepped clothes Thu night)...">' + esc(tc.notes) + '</textarea>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">' +
+            '<button type="button" class="pbtn-primary" id="copy-clinical-btn">📋 Copy Team / Doctor Progress Update</button>' +
+            '<button type="button" class="pbtn-soft" id="reset-cycle-btn">↺ Start New 14-Day Cycle</button>' +
+          '</div>' +
+        '</div>';
+
+      main.querySelector('#tc-focus').addEventListener('change', (e) => { local.tokenCycle.focusArea = e.target.value; saveLocal(); });
+      main.querySelector('#tc-reward').addEventListener('change', (e) => { local.tokenCycle.rewardName = e.target.value; saveLocal(); });
+      main.querySelector('#tc-notes').addEventListener('input', (e) => { local.tokenCycle.notes = e.target.value; saveLocal(); });
+      main.querySelectorAll('[data-pday]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = Number(btn.getAttribute('data-pday'));
+          const arr = local.tokenCycle.verifiedDays;
+          const pos = arr.indexOf(d);
+          if (pos === -1) { arr.push(d); arr.sort((a, b) => a - b); } else arr.splice(pos, 1);
+          saveLocal();
+          render();
+        });
+      });
+      main.querySelector('#copy-clinical-btn').addEventListener('click', async () => {
+        const text = buildClinicalSummaryText(agg);
+        try { if (navigator.clipboard) await navigator.clipboard.writeText(text); } catch (_) {}
+        toast('Copied clean factual progress blurb to clipboard 📋');
+      });
+      main.querySelector('#reset-cycle-btn').addEventListener('click', () => {
+        local.tokenCycle.verifiedDays = [];
+        saveLocal();
+        toast('Started a fresh 14-day Token Cycle ⭐');
+        render();
+      });
+    } else if (activeTab === 'coach') {
+      const td = todayIso();
+      const ph = local.parentHabits[td] || {};
+      const doneH = PARENT_HABITS.filter((h) => ph[h.key]).length;
+      main.innerHTML =
+        '<div class="pcard">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+            '<h2>🧭 Parent Daily Co-Regulation Habits (' + td + ')</h2>' +
+            '<span class="pbadge sage">' + doneH + ' / ' + PARENT_HABITS.length + ' Today</span>' +
+          '</div>' +
+          '<p class="pmuted" style="margin-top:4px">Small steady parent shifts — lowering heat in the house makes it far easier for your teen to hear guidance instead of shutting down.</p>' +
+          PARENT_HABITS.map((h) =>
+            '<button type="button" class="pcheck' + (ph[h.key] ? ' done' : '') + '" data-phab="' + h.key + '">' +
+              '<span>' + esc(h.label) + '</span><span>' + (ph[h.key] ? '✅' : '○') + '</span>' +
+            '</button>'
+          ).join('') +
+        '</div>' +
+        '<div class="pcard">' +
+          '<h2>💬 Pocket Calm-Boundary Scripts</h2>' +
+          POCKET_SCRIPTS.map((sc) =>
+            '<div class="script-card">' +
+              '<strong>' + esc(sc.title) + '</strong>' +
+              '<div class="pmuted" style="margin:2px 0 6px">When: ' + esc(sc.when) + '</div>' +
+              '<div style="font-weight:700;color:var(--accent);margin-bottom:6px">' + esc(sc.say) + '</div>' +
+              '<div class="pmuted">💡 ' + esc(sc.tip) + '</div>' +
+            '</div>'
+          ).join('') +
+        '</div>';
+
+      main.querySelectorAll('[data-phab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const k = btn.getAttribute('data-phab');
+          local.parentHabits[td] = Object.assign({}, local.parentHabits[td] || {});
+          local.parentHabits[td][k] = !local.parentHabits[td][k];
+          saveLocal();
+          render();
+        });
+      });
+    } else if (activeTab === 'calendar') {
+      const items = (loadedSchedule && loadedSchedule.parent) || [];
+      main.innerHTML =
+        '<div class="pcard">' +
+          '<h2>📅 Parent-Only Support & School Reminders</h2>' +
+          '<p class="pmuted" style="margin-top:0">Encrypted end-to-end and stripped from Chloe\'s app — visible ONLY in Parent Coach HQ once paired.</p>' +
+          (items.length === 0
+            ? '<div class="script-card">Open your paired Parent Coach HQ link (or click <strong>Refresh Cloud</strong>) to decrypt your private calendar reminders.</div>'
+            : items.map((ev) =>
+                '<div class="script-card">' +
+                  '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">' +
+                    '<strong>' + esc(ev.title) + '</strong>' +
+                    '<span class="pbadge ' + (ev.category === 'Medical' ? 'rose' : /Support/i.test(ev.category || '') ? 'sage' : 'amber') + '">' + esc(ev.category || 'Reminder') + '</span>' +
+                  '</div>' +
+                  '<div class="pmuted" style="margin:4px 0">' + esc(ev.date) + ' · ' + esc(ev.time || '') + '</div>' +
+                  '<div>' + esc(ev.note || '') + '</div>' +
+                '</div>'
+              ).join('')) +
+        '</div>';
+    } else if (activeTab === 'looks') {
+      const looks = (agg && agg.sharedLooks) || [];
+      main.innerHTML =
+        '<div class="pcard">' +
+          '<h2>🎀 Chloe\'s Shared Lookbook Showcase</h2>' +
+          '<p class="pmuted" style="margin-top:0">Displays ONLY looks Chloe explicitly chose to share. Great low-pressure conversation starter (praise color combos & creativity — zero agenda!).</p>' +
+          (looks.length === 0
+            ? '<div class="script-card">No shared looks yet — when Chloe taps <strong>Share to Parents</strong> on any Lookbook card, it will appear right here!</div>'
+            : '<div class="look-grid">' +
+                looks.map((lk) =>
+                  '<div class="look-item">' +
+                    (global.ChloeAtelier && global.ChloeAtelier.avatarSvg ? global.ChloeAtelier.avatarSvg.render(lk.avatar, { uid: 'p' + lk.id.slice(-5) }) : '') +
+                    '<strong>' + esc(lk.title) + '</strong>' +
+                    '<div class="pmuted">' + esc(lk.themeTitle || 'Custom Look') + ' · Harmony ' + (lk.score || 90) + '/100</div>' +
+                    '<div class="pmuted" style="margin-top:6px">💬 <em>Try saying: "I really like the color combo you picked on ' + esc(lk.title) + '!"</em></div>' +
+                  '</div>'
+                ).join('') +
+              '</div>') +
+        '</div>';
+    }
+  }
+
+  function boot() {
+    const paired = applyViewHash(global.location && global.location.hash);
+    if (!paired && global.google && global.google.script && global.google.script.url && global.google.script.url.getLocation) {
+      try {
+        global.google.script.url.getLocation((loc) => {
+          if (loc && loc.hash && applyViewHash(loc.hash)) refreshCloud();
+        });
+      } catch (_) {}
+    }
+
+    document.getElementById('phq-refresh-btn').addEventListener('click', refreshCloud);
+    document.getElementById('phq-json-file').addEventListener('change', (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const rep = JSON.parse(String(reader.result || ''));
+          if (!rep || rep.schema !== 'chloe-atelier-report-v1') throw new Error('Not a Chloe Atelier report');
+          loadedReports = [{ deviceId: rep.deviceId || 'offline', receivedAt: rep.generatedAt || new Date().toISOString(), report: rep }];
+          toast('Loaded Chloe\'s Safe Report JSON 📊');
+          render();
+        } catch (_) {
+          toast('Could not read Safe Report JSON file.');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    render();
+    if (local.sync.readerToken && local.sync.reportKey) {
+      refreshCloud();
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})(window);
+
+</script>
+</body>
+</html>
