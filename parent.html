@@ -870,7 +870,8 @@ window.PARENT_DEFAULT_SCHEDULE = {"updatedAt": "", "student": [], "parent": []};
       academics: {
         sprintsSolved: 0, soloSolves: 0, hintsUsed: 0, slopeChallenges: 0, essayBuildersUsed: 0,
         mandarinMatches: 0, flaggedCount: 0, mathPillarsMastered: 0, balanceSolved: 0,
-        signTrapBestCombo: 0, reelsWatched: 0, mandarinUnit4Orders: 0, mandarinUnit3Done: 0, hanziTraced: 0
+        signTrapBestCombo: 0, reelsWatched: 0, mandarinUnit4Orders: 0, mandarinUnit3Done: 0, hanziTraced: 0,
+        sem2QuestsDone: 0, englishVocabDone: 0, englishStoriesDone: 0, bioDnaDone: 0, geoCitiesDone: 0
       },
       sharedLooks: []
     };
@@ -916,6 +917,11 @@ window.PARENT_DEFAULT_SCHEDULE = {"updatedAt": "", "student": [], "parent": []};
         rep.academics.mandarinUnit4Orders = Math.max(rep.academics.mandarinUnit4Orders, r.academics.mandarinUnit4Orders || 0);
         rep.academics.mandarinUnit3Done = Math.max(rep.academics.mandarinUnit3Done, r.academics.mandarinUnit3Done || 0);
         rep.academics.hanziTraced = Math.max(rep.academics.hanziTraced, r.academics.hanziTraced || 0);
+        rep.academics.sem2QuestsDone = Math.max(rep.academics.sem2QuestsDone, r.academics.sem2QuestsDone || 0);
+        rep.academics.englishVocabDone = Math.max(rep.academics.englishVocabDone, r.academics.englishVocabDone || 0);
+        rep.academics.englishStoriesDone = Math.max(rep.academics.englishStoriesDone, r.academics.englishStoriesDone || 0);
+        rep.academics.bioDnaDone = Math.max(rep.academics.bioDnaDone, r.academics.bioDnaDone || 0);
+        rep.academics.geoCitiesDone = Math.max(rep.academics.geoCitiesDone, r.academics.geoCitiesDone || 0);
       }
       (r.sharedLooks || []).forEach((lk) => { if (lk && lk.id) lookMap.set(lk.id, lk); });
     });
@@ -936,8 +942,9 @@ window.PARENT_DEFAULT_SCHEDULE = {"updatedAt": "", "student": [], "parent": []};
         'Daily Routines: ' + agg.routines.morningCount + ' morning completions, ' + agg.routines.eveningCount + ' night-before prep days, ' + agg.routines.fiveMinStarts + ' 5-min task starts.',
         'Self-Regulation & Life Skills: ' + agg.calmTools.totalResets + ' calm reset tool uses, ' + agg.calmTools.scenariosCompleted + ' decision scenarios practiced.',
         'Off-Screen Hobbies: ' + agg.hobbies.totalMinutes + ' mins logged (rose garden / fish tank / cheer / creative arts).',
-        'Math Foundation Quest: ' + agg.academics.mathPillarsMastered + '/7 foundation pillars mastered, ' + agg.academics.balanceSolved + ' balance equations solved, Sign-Trap best combo ' + agg.academics.signTrapBestCombo + ', ' + agg.academics.reelsWatched + ' concept reels watched.',
-        'Mandarin II Studio: ' + agg.academics.mandarinUnit4Orders + '/6 Unit 4 fitting orders, ' + agg.academics.mandarinUnit3Done + '/8 Unit 3 directions, ' + agg.academics.hanziTraced + '/20 Hanzi characters traced on pad, ' + agg.academics.mandarinMatches + ' matches.',
+        'Semester 2 Jumpstart Path: ' + agg.academics.sem2QuestsDone + '/10 quests done · World Cities: ' + agg.academics.geoCitiesDone + '/24 · English Stories: ' + agg.academics.englishStoriesDone + '/6 & Vocab: ' + agg.academics.englishVocabDone + '/18 · Bio DNA: ' + agg.academics.bioDnaDone + '/6.',
+        'Math Foundation Quest: ' + agg.academics.mathPillarsMastered + '/8 foundation & Sem 2 pillars mastered, ' + agg.academics.balanceSolved + ' balance equations solved, Sign-Trap best combo ' + agg.academics.signTrapBestCombo + ', ' + agg.academics.reelsWatched + ' concept reels watched.',
+        'Mandarin II Studio: ' + agg.academics.mandarinUnit4Orders + '/6 Unit 4 fitting orders, ' + agg.academics.mandarinUnit3Done + '/8 Unit 3 directions, ' + agg.academics.hanziTraced + '/26 Hanzi characters traced on pad, ' + agg.academics.mandarinMatches + ' matches.',
         'Other Sprints: ' + agg.academics.sprintsSolved + ' solved (' + agg.academics.soloSolves + ' solo, ' + agg.academics.hintsUsed + ' hints), ' + agg.academics.essayBuildersUsed + ' English paragraph builds.'
       );
     }
